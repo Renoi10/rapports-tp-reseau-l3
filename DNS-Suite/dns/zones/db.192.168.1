@@ -1,0 +1,16 @@
+$TTL    86400
+@       IN      SOA     ns1.groupe1.lab. admin.groupe1.lab. (
+                        2026121601      ; Serial
+                        3600            ; Refresh
+                        900             ; Retry
+                        604800          ; Expire
+                        86400 )         ; Negative Cache TTL
+;
+@       IN      NS      ns1.groupe1.lab.
+@       IN      NS      ns2.groupe1.lab.
+
+; PTR des machines fixes (un seul PTR par adresse)
+5       IN      PTR     dhcp.groupe1.lab.
+10      IN      PTR     ns1.groupe1.lab.
+11      IN      PTR     ns2.groupe1.lab.
+20      IN      PTR     srv-web.groupe1.lab.

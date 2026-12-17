@@ -1,0 +1,35 @@
+// ns1.groupe1.lab - 192.168.1.10 - serveur primaire + cache recursif
+acl "lan" { 127.0.0.1; 192.168.1.0/24; };
+
+options {
+    directory "/var/cache/bind";
+
+    listen-on { 127.0.0.1; 192.168.1.10; };
+    listen-on-v6 { none; };
+
+    // Cache recursif reserve au LAN
+    allow-query     { lan; };
+    recursion yes;
+    allow-recursion { lan; };
+    forwarders { 8.8.8.8; 1.1.1.1; };
+
+    // Aucun transfert par defaut (autorise zone par zone)
+    allow-transfer { none; };
+
+    // Securisation : masquer la version de BIND
+    version "none";
+
+    dnssec-validation auto;
+};
+
+logging {
+    channel journal_securite {
+        file "/var/log/named/security.log" versions 3 size 5m;
+        severity info;
+        print-time yes;
+        print-category yes;
+    };
+    category security { journal_securite; };
+    category xfer-out { journal_securite; };
+    category notify   { journal_securite; };
+};

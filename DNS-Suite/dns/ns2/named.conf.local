@@ -1,0 +1,19 @@
+// ns2 - zones secondaires, recuperees depuis ns1 (192.168.1.10)
+include "/etc/bind/tsig.key";
+
+// Tout echange avec ns1 est signe par la cle TSIG
+server 192.168.1.10 {
+    keys { transfert-key; };
+};
+
+zone "groupe1.lab" {
+    type slave;
+    masters { 192.168.1.10; };
+    file "/var/cache/bind/db.groupe1.lab";
+};
+
+zone "1.168.192.in-addr.arpa" {
+    type slave;
+    masters { 192.168.1.10; };
+    file "/var/cache/bind/db.192.168.1";
+};

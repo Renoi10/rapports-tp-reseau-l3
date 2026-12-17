@@ -1,0 +1,22 @@
+$TTL    86400
+@       IN      SOA     ns1.groupe1.lab. admin.groupe1.lab. (
+                        2026121602      ; Serial (AAAAMMJJnn)
+                        3600            ; Refresh
+                        900             ; Retry
+                        604800          ; Expire
+                        86400 )         ; Negative Cache TTL
+;
+@       IN      NS      ns1.groupe1.lab.
+@       IN      NS      ns2.groupe1.lab.
+@       IN      MX  10  srv-web.groupe1.lab.
+@       IN      TXT     "GLSI-Corp - zone interne groupe1.lab - Abdoulaye Gueye"
+
+ns1     IN      A       192.168.1.10
+ns2     IN      A       192.168.1.11
+dhcp    IN      A       192.168.1.5
+srv-web IN      A       192.168.1.20
+client1 IN      A       192.168.1.50   ; reservation Kea par adresse MAC
+
+ssh     IN      CNAME   srv-web
+novnc   IN      CNAME   srv-web
+intranet IN      CNAME   srv-web

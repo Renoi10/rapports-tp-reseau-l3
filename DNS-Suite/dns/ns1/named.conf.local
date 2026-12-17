@@ -1,0 +1,18 @@
+// ns1 - zones primaires de groupe1.lab
+include "/etc/bind/tsig.key";          // cle TSIG (hors depot)
+
+zone "groupe1.lab" {
+    type master;
+    file "/etc/bind/zones/db.groupe1.lab";
+    notify yes;
+    also-notify { 192.168.1.11; };
+    allow-transfer { key transfert-key; };   // etape 5 : { 192.168.1.11; }
+};
+
+zone "1.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.1";
+    notify yes;
+    also-notify { 192.168.1.11; };
+    allow-transfer { key transfert-key; };
+};

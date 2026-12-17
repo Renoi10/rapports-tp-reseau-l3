@@ -1,0 +1,18 @@
+// ns2.groupe1.lab - 192.168.1.11 - serveur secondaire
+acl "lan" { 127.0.0.1; 192.168.1.0/24; };
+
+options {
+    directory "/var/cache/bind";
+
+    listen-on { 127.0.0.1; 192.168.1.11; };
+    listen-on-v6 { none; };
+
+    allow-query     { lan; };
+    recursion yes;
+    allow-recursion { lan; };
+
+    allow-transfer { none; };     // le secondaire ne redistribue pas la zone
+    version "none";
+
+    dnssec-validation auto;
+};

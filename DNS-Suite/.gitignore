@@ -1,0 +1,5 @@
+# Secrets : jamais dans le depot
+tsig.key
+*.key
+!*.key.example
+*.secret
